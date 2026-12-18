@@ -195,7 +195,9 @@
   ],
   "tPrivacy": "Na strani ni kontaktnega obrazca in sledilnih piškotkov. Ko nam pišete, vaše podatke uporabimo samo za odgovor in morebitno sodelovanje.",
   "tCookies": "Brez sledilnih piškotkov",
-  "tDM": "Sporočilo na Instagramu"
+  "tDM": "Sporočilo na Instagramu",
+  "tReg": "Družba je vpisana v sodni register pri Okrožnem sodišču v Ljubljani, osnovni kapital 7.500 EUR.",
+  "tPrivLink": "Politika zasebnosti"
  },
  "serv_en": {
   "tH1": "Services",
@@ -393,7 +395,9 @@
   ],
   "tPrivacy": "This site has no contact form and no tracking cookies. When you write to us, we use your details only to reply and for any resulting cooperation.",
   "tCookies": "No tracking cookies",
-  "tDM": "Message us on Instagram"
+  "tDM": "Message us on Instagram",
+  "tReg": "The company is entered in the court register at the District Court in Ljubljana, share capital EUR 7,500.",
+  "tPrivLink": "Privacy policy"
  },
  "posts_sl": [
   {
@@ -607,5 +611,113 @@
   "instagram": "https://www.instagram.com/birovolk/",
   "instagramDm": "https://ig.me/m/birovolk",
   "linkedin": "https://www.linkedin.com/company/biro-volk/"
+ },
+ "legal": {
+  "kodeks": "",
+  "report": "info@birovolk.si"
+ },
+ "priv_sl": {
+  "tH1": "Politika zasebnosti",
+  "sections": [
+   {
+    "t": "Upravljavec osebnih podatkov",
+    "p": [
+     "BIRO VOLK, arhitektura, projektiranje in inženiring d.o.o., Kersnikova ulica 6, 1000 Ljubljana, matična številka 2319004000, ID za DDV SI14933322. Kontakt za vprašanja o varstvu osebnih podatkov: info@birovolk.si."
+    ]
+   },
+   {
+    "t": "Katere podatke obdelujemo in zakaj",
+    "ul": [
+     "Naročniki, investitorji in njihove kontaktne osebe: ime in priimek, naslov, kontaktni podatki, davčna številka in podatki o nepremičninah – za sklepanje in izvajanje pogodb, pripravo projektne dokumentacije, postopke pred upravnimi organi, nadzor nad gradnjo in izdajanje računov.",
+     "Zunanji sodelavci, podizvajalci in dobavitelji: ime in priimek, kontaktni podatki, identifikacijska številka pooblaščenega arhitekta ali inženirja – za izvajanje pogodb in pripravo ponudb.",
+     "Udeleženci pri gradnji: ime in priimek, funkcija, kontaktni podatki, fotografije gradbišča – za vodenje gradbiščne dokumentacije.",
+     "Kandidati za zaposlitev ali študentsko delo: podatki iz prijave – za izbirni postopek.",
+     "Pošiljatelji e-pošte: podatki iz sporočila – za odgovor na sporočilo."
+    ]
+   },
+   {
+    "t": "Pravne podlage",
+    "p": [
+     "Izvajanje pogodbe ali ukrepi pred sklenitvijo pogodbe, izpolnjevanje zakonskih obveznosti (predpisi o graditvi, računovodski in davčni predpisi), zakoniti interes in – kadar je potrebna – privolitev."
+    ]
+   },
+   {
+    "t": "Komu podatke posredujemo",
+    "p": [
+     "Upravnim organom, mnenjedajalcem in soglasodajalcem, soprojektantom in izvajalcem v okviru projekta ter obdelovalcem, ki za nas izvajajo storitve: računovodski servis, Google (e-pošta in shranjevanje dokumentov) in Notion (vodenje projektov). Pri storitvah Google in Notion so podatki lahko dostopni tudi zunaj Evropskega gospodarskega prostora; prenos poteka na podlagi zaščitnih ukrepov iz pogodbenih pogojev ponudnikov."
+    ]
+   },
+   {
+    "t": "Koliko časa podatke hranimo",
+    "p": [
+     "Projektno in pogodbeno dokumentacijo hranimo skladno s predpisi o hrambi projektne in poslovne dokumentacije, kontaktne podatke do konca poslovnega razmerja in izteka obveznosti iz njega, podatke kandidatov do zaključka izbirnega postopka."
+    ]
+   },
+   {
+    "t": "Vaše pravice",
+    "p": [
+     "Pravica do dostopa, popravka, izbrisa, omejitve obdelave, prenosljivosti in ugovora ter pravica do preklica privolitve. Zahtevo pošljite na info@birovolk.si. Pritožbo lahko vložite pri Informacijskem pooblaščencu RS (www.ip-rs.si)."
+    ]
+   },
+   {
+    "t": "Piškotki",
+    "p": [
+     "Spletna stran ne uporablja sledilnih ali oglaševalskih piškotkov in ne nalaga vsebin tretjih oseb. V brskalniku shrani le vašo izbiro svetlega ali temnega načina prikaza (lokalna shramba), ki se ne uporablja za sledenje."
+    ]
+   }
+  ],
+  "tValid": "Velja od 18. 12. 2026."
+ },
+ "priv_en": {
+  "tH1": "Privacy policy",
+  "sections": [
+   {
+    "t": "Data controller",
+    "p": [
+     "BIRO VOLK, arhitektura, projektiranje in inženiring d.o.o., Kersnikova ulica 6, 1000 Ljubljana, registration number 2319004000, VAT ID SI14933322. Contact for questions about personal data protection: info@birovolk.si."
+    ]
+   },
+   {
+    "t": "What data we process and why",
+    "ul": [
+     "Clients, investors and their contact persons: name and surname, address, contact details, tax number and property data – for concluding and performing contracts, preparing project documentation, proceedings before administrative authorities, construction supervision and invoicing.",
+     "External collaborators, subcontractors and suppliers: name and surname, contact details, identification number of the authorised architect or engineer – for performing contracts and preparing offers.",
+     "Participants in construction: name and surname, position, contact details, construction site photographs – for keeping construction site documentation.",
+     "Applicants for employment or student work: data from the application – for the selection procedure.",
+     "E-mail senders: data from the message – for replying to the message."
+    ]
+   },
+   {
+    "t": "Legal bases",
+    "p": [
+     "Performance of a contract or steps taken prior to entering into a contract, compliance with legal obligations (construction regulations, accounting and tax regulations), legitimate interest and – where required – consent."
+    ]
+   },
+   {
+    "t": "Who we share data with",
+    "p": [
+     "Administrative authorities, bodies issuing opinions and consents, co-designers and contractors within the project, and processors that provide services to us: accounting service, Google (e-mail and document storage) and Notion (project management). With Google and Notion services, data may also be accessible outside the European Economic Area; such transfers are based on the safeguards set out in the providers’ contractual terms."
+    ]
+   },
+   {
+    "t": "How long we keep data",
+    "p": [
+     "We keep project and contract documentation in accordance with the regulations on the retention of project and business documentation, contact details until the end of the business relationship and the expiry of the obligations arising from it, and applicants’ data until the selection procedure is completed."
+    ]
+   },
+   {
+    "t": "Your rights",
+    "p": [
+     "The right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to withdraw consent. Send your request to info@birovolk.si. You may lodge a complaint with the Information Commissioner of the Republic of Slovenia (www.ip-rs.si)."
+    ]
+   },
+   {
+    "t": "Cookies",
+    "p": [
+     "This website does not use tracking or advertising cookies and does not load content from third parties. It only stores your choice of light or dark display mode in your browser (local storage), which is not used for tracking."
+    ]
+   }
+  ],
+  "tValid": "Effective from 18 December 2026."
  }
 }
