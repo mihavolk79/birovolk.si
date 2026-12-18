@@ -22,7 +22,8 @@ const PAGES = [
   { v: 'storitve', sl: 'storitve/', en: 'en/services/' },
   { v: 'projekti', sl: 'projekti/', en: 'en/projects/' },
   { v: 'biro', sl: 'biro/', en: 'en/studio/' },
-  { v: 'kontakt', sl: 'kontakt/', en: 'en/contact/' }
+  { v: 'kontakt', sl: 'kontakt/', en: 'en/contact/' },
+  { v: 'zasebnost', sl: 'zasebnost/', en: 'en/privacy/' }
 ];
 const cut = (t, n = 158) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const s = t.slice(0, n); return s.slice(0, s.lastIndexOf(' ')).replace(/[,;:–-]$/, '') + ' …'; };
 const attr = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -40,6 +41,8 @@ function describe(site, v, lang, n) {
     : `Projects by BIRO VOLK, architecture studio in Ljubljana: ${n} published projects with year, client, location and category.`;
   if (v === 'biro') return sl ? 'BIRO VOLK, arhitekturni biro iz Ljubljane, od 2007: arhitektura, prenove šol, domov in bolnišnic, ki med gradnjo delujejo naprej, univerzalna dostopnost.'
     : 'BIRO VOLK, architecture studio in Ljubljana since 2007: architecture, renovation of schools, care homes and hospitals that stay in use, universal access.';
+  if (v === 'zasebnost') return sl ? 'Politika zasebnosti BIRO VOLK d.o.o.: katere osebne podatke obdelujemo, na kakšni podlagi, komu jih posredujemo, koliko časa jih hranimo in vaše pravice.'
+    : 'Privacy policy of BIRO VOLK d.o.o.: what personal data we process, on what basis, who we share it with, how long we keep it and your rights.';
   return sl ? 'Arhitekturni biro BIRO VOLK d.o.o., Kersnikova ulica 6, 1000 Ljubljana. info@birovolk.si, Instagram @birovolk. Sestanki po dogovoru.'
     : 'Architecture studio BIRO VOLK d.o.o., Kersnikova ulica 6, 1000 Ljubljana, Slovenia. info@birovolk.si, Instagram @birovolk. Meetings by appointment.';
 }
@@ -366,7 +369,7 @@ function llmsTxt(site, projects, abs) {
   const svc = site.serv_en.groups.map(g => `### ${g.t}\n` + g.items.map(i => `- ${i.t}${i.d ? ': ' + i.d : ''}`).join('\n')).join('\n\n');
   const pl = (p) => p.place && p.place !== '—' ? p.place : '';
   const proj = projects.length ? projects.map(p => `- ${p.y} – ${p.en}${p.inv ? ' (client: ' + p.inv + ')' : ''}${pl(p) ? ', ' + pl(p) : ''}${C[p.cat] ? ' – ' + C[p.cat] : ''}`).join('\n') : '- see the projects page';
-  const links = (lang) => PAGES.map(pg => `- [${lang === 'sl' ? ({ '': 'Prva stran', storitve: 'Storitve', projekti: 'Projekti', biro: 'Biro', kontakt: 'Kontakt' })[pg.v] : ({ '': 'Home', storitve: 'Services', projekti: 'Projects', biro: 'Studio', kontakt: 'Contact' })[pg.v]}](${abs(pg[lang])})`).join('\n');
+  const links = (lang) => PAGES.map(pg => `- [${lang === 'sl' ? ({ '': 'Prva stran', storitve: 'Storitve', projekti: 'Projekti', biro: 'Biro', kontakt: 'Kontakt', zasebnost: 'Politika zasebnosti' })[pg.v] : ({ '': 'Home', storitve: 'Services', projekti: 'Projects', biro: 'Studio', kontakt: 'Contact', zasebnost: 'Privacy policy' })[pg.v]}](${abs(pg[lang])})`).join('\n');
   return `# BIRO VOLK – architecture studio, Ljubljana
 
 > ${E.tP1}
