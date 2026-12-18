@@ -191,6 +191,9 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .pmap .pin.on circle{fill:var(--fg);stroke:var(--fg);stroke-width:3}
 .pmap text{fill:var(--soft);font-size:17px;font-family:'Barlow Semi Condensed',Arial,sans-serif;pointer-events:none}
 .placechip{align-self:flex-start;min-height:40px;padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:15px;background:var(--fg);color:var(--bg);border:1px solid var(--fg)}
+.reg{margin:12px 0 0;color:var(--sub);max-width:46ch}
+.priv .sec{margin-top:56px}.priv ul.lead{padding-left:1.1em;display:flex;flex-direction:column;gap:8px}
+footer a{color:inherit}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;padding-top:32px;padding-bottom:40px;font-size:15px;color:var(--sub);border-top:1px solid var(--rule)}
 @media (max-width:1100px) and (min-width:761px){
   .grp{grid-template-columns:1fr}.grp ul{grid-column:auto}
@@ -212,12 +215,12 @@ const DATA = __DATA__;
 const PAGE = __PAGE__; // { v: pogled, lang: jezik } – določi ga naslov strani (URL)
 const S = DATA.site;
 const UI = {
-  sl: { nav: [['storitve','Storitve'],['projekti','Projekti'],['biro','Biro'],['kontakt','Kontakt']], dark: 'Temni način', home: 'prva stran', tag: 'Arhitekturni biro Ljubljana', menu: 'Glavni meni', lang: 'Jezik', photo: 'Fotografija — dodati', newsPh: 'Instagram objava', foot: ['BIRO VOLK d.o.o. · Kersnikova ulica 6, SI-1000 Ljubljana', 'info@birovolk.si', 'Brez sledilnih piškotkov'], titles: { '': 'BIRO VOLK – arhitekturni biro, projektiranje in inženiring, Ljubljana', storitve: 'Storitve: arhitekturno projektiranje, dovoljenja, nadzor – BIRO VOLK', projekti: 'Projekti – BIRO VOLK, arhitekturni biro Ljubljana', biro: 'O biroju – BIRO VOLK, arhitekti Ljubljana', kontakt: 'Kontakt – BIRO VOLK, Kersnikova ulica 6, Ljubljana' }, upd: DATA.updated.split('-').reverse().map(Number).join('. ') },
-  en: { nav: [['storitve','Services'],['projekti','Projects'],['biro','Studio'],['kontakt','Contact']], dark: 'Dark mode', home: 'home', tag: 'Architecture studio Ljubljana', menu: 'Main menu', lang: 'Language', photo: 'Photo — to be added', newsPh: 'Instagram post', foot: ['BIRO VOLK d.o.o. · Kersnikova ulica 6, SI-1000 Ljubljana', 'info@birovolk.si', 'No tracking cookies'], titles: { '': 'BIRO VOLK – architecture studio in Ljubljana, Slovenia', storitve: 'Services: architectural design, permits, supervision – BIRO VOLK', projekti: 'Projects – BIRO VOLK architects, Ljubljana', biro: 'Studio – BIRO VOLK architects, Ljubljana', kontakt: 'Contact – BIRO VOLK, Ljubljana, Slovenia' }, upd: DATA.updated }
+  sl: { nav: [['storitve','Storitve'],['projekti','Projekti'],['biro','Biro'],['kontakt','Kontakt']], dark: 'Temni način', home: 'prva stran', tag: 'Arhitekturni biro Ljubljana', menu: 'Glavni meni', lang: 'Jezik', photo: 'Fotografija — dodati', newsPh: 'Instagram objava', foot: ['BIRO VOLK d.o.o. · Kersnikova ulica 6, SI-1000 Ljubljana', 'Mat. št. 2319004000 · ID za DDV SI14933322', 'info@birovolk.si', 'Brez sledilnih piškotkov'], fPriv: 'Politika zasebnosti', fCode: 'Kodeks ravnanja', fReport: 'Prijava nepravilnosti', titles: { '': 'BIRO VOLK – arhitekturni biro, projektiranje in inženiring, Ljubljana', storitve: 'Storitve: arhitekturno projektiranje, dovoljenja, nadzor – BIRO VOLK', projekti: 'Projekti – BIRO VOLK, arhitekturni biro Ljubljana', biro: 'O biroju – BIRO VOLK, arhitekti Ljubljana', kontakt: 'Kontakt – BIRO VOLK, Kersnikova ulica 6, Ljubljana', zasebnost: 'Politika zasebnosti – BIRO VOLK' }, upd: DATA.updated.split('-').reverse().map(Number).join('. ') },
+  en: { nav: [['storitve','Services'],['projekti','Projects'],['biro','Studio'],['kontakt','Contact']], dark: 'Dark mode', home: 'home', tag: 'Architecture studio Ljubljana', menu: 'Main menu', lang: 'Language', photo: 'Photo — to be added', newsPh: 'Instagram post', foot: ['BIRO VOLK d.o.o. · Kersnikova ulica 6, SI-1000 Ljubljana', 'Reg. no. 2319004000 · VAT ID SI14933322', 'info@birovolk.si', 'No tracking cookies'], fPriv: 'Privacy policy', fCode: 'Code of conduct', fReport: 'Report irregularities', titles: { '': 'BIRO VOLK – architecture studio in Ljubljana, Slovenia', storitve: 'Services: architectural design, permits, supervision – BIRO VOLK', projekti: 'Projects – BIRO VOLK architects, Ljubljana', biro: 'Studio – BIRO VOLK architects, Ljubljana', kontakt: 'Contact – BIRO VOLK, Ljubljana, Slovenia', zasebnost: 'Privacy policy – BIRO VOLK' }, upd: DATA.updated }
 };
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 // Vsak pogled ima svoj naslov (URL), relativno na <base> (koren strani).
-const ROUTES = { sl: { '': './', storitve: 'storitve/', projekti: 'projekti/', biro: 'biro/', kontakt: 'kontakt/' }, en: { '': 'en/', storitve: 'en/services/', projekti: 'en/projects/', biro: 'en/studio/', kontakt: 'en/contact/' } };
+const ROUTES = { sl: { '': './', storitve: 'storitve/', projekti: 'projekti/', biro: 'biro/', kontakt: 'kontakt/', zasebnost: 'zasebnost/' }, en: { '': 'en/', storitve: 'en/services/', projekti: 'en/projects/', biro: 'en/studio/', kontakt: 'en/contact/', zasebnost: 'en/privacy/' } };
 let lang = PAGE.lang === 'en' ? 'en' : 'sl';
 let cur = PAGE.v || '';
 const href = (v, l = lang) => ROUTES[l][v] || ROUTES[l][''];
@@ -240,7 +243,12 @@ function renderNav() {
     `<div class="lang" role="group" aria-label="${u.lang}">${['sl', 'en'].map(l => `<a href="${href(v, l)}" data-v="${v}" data-l="${l}" hreflang="${l}" lang="${l}" aria-current="${lang === l}">${l.toUpperCase()}</a>`).join('')}</div>` +
     `<button type="button" class="sw" role="switch" aria-checked="${theme === 'dark'}" aria-label="${u.dark}"><span class="track" aria-hidden="true"><span class="knob"></span></span></button>`;
   const sw = nav.querySelector('.sw'); if (sw) sw.onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; store.set('bv-theme', theme); document.documentElement.dataset.theme = theme; renderNav(); };
-  document.getElementById('foot').innerHTML = u.foot.map(t => `<span>${esc(t)}</span>`).join('');
+  // noga: kratek impresum, e-pošta, politika zasebnosti + piškotki; kodeks ravnanja in prijava nepravilnosti, ko je PDF v site.json → legal.kodeks
+  const [fa, fr, fm, fc] = u.foot, L = S.legal || {};
+  document.getElementById('foot').innerHTML = [esc(fa), esc(fr), `<a href="mailto:${esc(fm)}">${esc(fm)}</a>`,
+    `<a href="${href('zasebnost')}" data-v="zasebnost"${v === 'zasebnost' ? ' aria-current="page"' : ''}>${esc(u.fPriv)}</a> · ${esc(fc)}`,
+    ...(L.kodeks ? [`<a href="${esc(L.kodeks)}" target="_blank" rel="noopener">${esc(u.fCode)} (PDF)</a> · ${esc(u.fReport)}: <a href="mailto:${esc(L.report)}">${esc(L.report)}</a>`] : [])
+  ].map(h => `<span>${h}</span>`).join('');
 }
 
 function home() {
@@ -388,8 +396,17 @@ function contact() {
   return `<div class="g4 split"><h1 class="big" style="font-size:clamp(52px,7vw,108px)">${esc(k.tH1)}<span class="dot">.</span></h1><div class="kmail"><a class="big-link u" href="mailto:info@birovolk.si">info@birovolk.si</a><a class="big-link dm" href="${esc(S.social.instagramDm)}" target="_blank" rel="noopener">${esc(k.tDM)}&nbsp;↗</a></div></div>
   <div class="g4 kcols"><div><h2 class="lbl">${esc(k.tVisit)}</h2><address>BIRO VOLK d.o.o.<br>Kersnikova ulica 6<br>SI-1000 Ljubljana</address><p style="color:var(--sub);margin:8px 0">${esc(k.tAppt)}</p><a href="https://www.google.com/maps/search/?api=1&amp;query=BIRO%20VOLK%2C%20Kersnikova%20ulica%206%2C%201000%20Ljubljana" target="_blank" rel="noopener">${esc(k.tMap)} ↗</a></div>
   <div><h2 class="lbl">${esc(k.tFollow)}</h2><ul class="soc"><li><a href="${esc(S.social.instagram)}" target="_blank" rel="noopener">Instagram · @birovolk</a></li>${S.social.linkedin ? `<li><a href="${esc(S.social.linkedin)}" target="_blank" rel="noopener">LinkedIn · BIRO VOLK</a></li>` : ''}</ul></div>
-  <div><h2 class="lbl">${esc(k.tInvoice)}</h2><dl class="kv">${k.billing.map(b => `<div><dt>${esc(b.l)}</dt><dd>${esc(b.v)}</dd></div>`).join('')}</dl></div></div>
-  <p class="note">${esc(k.tPrivacy)}</p>`;
+  <div><h2 class="lbl">${esc(k.tInvoice)}</h2><dl class="kv">${k.billing.map(b => `<div><dt>${esc(b.l)}</dt><dd>${esc(b.v)}</dd></div>`).join('')}</dl>${k.tReg ? `<p class="reg">${esc(k.tReg)}</p>` : ''}</div></div>
+  <p class="note">${esc(k.tPrivacy)} <a href="${href('zasebnost')}" data-v="zasebnost">${esc(k.tPrivLink)}</a></p>`;
+}
+
+// e-poštni naslovi in www.… v besedilu kot povezave (besedilo je najprej escapirano)
+const linkify = (s) => esc(s).replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, m => `<a href="mailto:${m}">${m}</a>`).replace(/\bwww\.[\w-]+(\.[\w-]+)+/g, m => `<a href="https://${m}" target="_blank" rel="noopener">${m}</a>`);
+function privacy() {
+  const z = S['priv_' + lang];
+  return `<div class="g4 split"><h1 class="big" style="font-size:clamp(52px,7vw,108px)">${esc(z.tH1)}<span class="dot">.</span></h1></div>
+  <div class="priv">${z.sections.map(s => `<section class="sec"><h2 class="lbl">${esc(s.t)}</h2>${(s.p || []).map(p => `<p class="lead">${linkify(p)}</p>`).join('')}${s.ul ? `<ul class="lead">${s.ul.map(i => `<li>${linkify(i)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
+  <p class="note">${esc(z.tValid)}</p></div>`;
 }
 
 function render(focus) {
@@ -399,7 +416,7 @@ function render(focus) {
   document.title = UI[lang].titles[v];
   renderNav();
   const main = document.getElementById('main');
-  main.innerHTML = v === 'storitve' ? services() : v === 'projekti' ? projects() : v === 'biro' ? biro() : v === 'kontakt' ? contact() : home();
+  main.innerHTML = v === 'storitve' ? services() : v === 'projekti' ? projects() : v === 'biro' ? biro() : v === 'kontakt' ? contact() : v === 'zasebnost' ? privacy() : home();
   main.querySelectorAll('tr.ph').forEach(r => { const go = () => openViewer((window._plist || [])[+r.dataset.i], r); r.onclick = go; r.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   main.querySelectorAll('.ptools [data-t]').forEach(b => b.onclick = () => { if (b.dataset.t === 'map') showMap = !showMap; else showFilters = !showFilters; render(false); const nb = document.querySelector(`.ptools [data-t="${b.dataset.t}"]`); if (nb) nb.focus(); });
   closeViewer();
